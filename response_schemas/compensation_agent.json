@@ -1,0 +1,67 @@
+{
+  "agent_name": "Compensation Negotiation Agent",
+  "agent_id": "69a22044e98c7d0e5f3dfd92",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "role_title": {"type": "string"},
+          "location": {"type": "string"},
+          "market_data": {
+            "type": "object",
+            "properties": {
+              "median": {"type": "number"},
+              "p25": {"type": "number"},
+              "p75": {"type": "number"},
+              "p90": {"type": "number"}
+            },
+            "required": ["median", "p25", "p75", "p90"],
+            "additionalProperties": false
+          },
+          "recommended_offer": {
+            "type": "object",
+            "properties": {
+              "base_salary": {"type": "number"},
+              "bonus_percentage": {"type": "number"},
+              "equity_value": {"type": "number"},
+              "total_compensation": {"type": "number"}
+            },
+            "required": ["base_salary", "bonus_percentage", "equity_value", "total_compensation"],
+            "additionalProperties": false
+          },
+          "negotiation_strategy": {
+            "type": "object",
+            "properties": {
+              "opening_offer": {"type": "number"},
+              "walk_away_point": {"type": "number"},
+              "talking_points": {"type": "array", "items": {"type": "string"}},
+              "concession_order": {"type": "array", "items": {"type": "string"}}
+            },
+            "required": ["opening_offer", "walk_away_point", "talking_points", "concession_order"],
+            "additionalProperties": false
+          },
+          "budget_analysis": {
+            "type": "object",
+            "properties": {
+              "within_budget": {"type": "boolean"},
+              "budget_utilization_percentage": {"type": "number"},
+              "notes": {"type": "string"}
+            },
+            "required": ["within_budget", "budget_utilization_percentage", "notes"],
+            "additionalProperties": false
+          },
+          "competitive_assessment": {"type": "string"}
+        },
+        "required": ["role_title", "location", "market_data", "recommended_offer", "negotiation_strategy", "budget_analysis", "competitive_assessment"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "agent_name": "Interview Analysis Agent",
+  "agent_id": "69a220655774a33f3b46b5e0",
+  "description": "Analyzes interview transcripts and notes to compile structured, unbiased evaluation reports with scoring across predefined criteria, key observations, red flags, and hiring recommendations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "overall_score": "number",
+    "criteria_scores": {
+      "technical_competency": "number",
+      "problem_solving": "number",
+      "communication": "number",
+      "leadership_teamwork": "number",
+      "cultural_alignment": "number",
+      "role_specific": "number"
+    },
+    "positive_observations": [
+      {
+        "observation": "string",
+        "evidence": "string"
+      }
+    ],
+    "red_flags": [
+      {
+        "flag": "string",
+        "evidence": "string"
+      }
+    ],
+    "insufficient_evidence_areas": [
+      "string"
+    ],
+    "recommendation": "string",
+    "confidence_level": "string",
+    "detailed_summary": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "overall_score": 0,
+    "criteria_scores": {
+      "technical_competency": 0,
+      "problem_solving": 0,
+      "communication": 0,
+      "leadership_teamwork": 0,
+      "cultural_alignment": 0,
+      "role_specific": 0
+    },
+    "positive_observations": [
+      {
+        "observation": "sample string",
+        "evidence": "sample string"
+      }
+    ],
+    "red_flags": [
+      {
+        "flag": "sample string",
+        "evidence": "sample string"
+      }
+    ],
+    "insufficient_evidence_areas": [
+      "sample string"
+    ],
+    "recommendation": "sample string",
+    "confidence_level": "sample string",
+    "detailed_summary": "sample string"
+  }
+}

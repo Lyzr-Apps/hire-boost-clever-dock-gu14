@@ -1,0 +1,41 @@
+{
+  "agent_name": "Candidate Evaluation Agent",
+  "agent_id": "69a22042ff9f5d1338ea17dc",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidate_name": {"type": "string"},
+          "overall_score": {"type": "number"},
+          "competency_scores": {
+            "type": "object",
+            "properties": {
+              "technical_skills": {"type": "number"},
+              "communication": {"type": "number"},
+              "problem_solving": {"type": "number"},
+              "cultural_fit": {"type": "number"},
+              "leadership_potential": {"type": "number"}
+            },
+            "required": ["technical_skills", "communication", "problem_solving", "cultural_fit", "leadership_potential"],
+            "additionalProperties": false
+          },
+          "strengths": {"type": "array", "items": {"type": "string"}},
+          "concerns": {"type": "array", "items": {"type": "string"}},
+          "questions_asked": {"type": "array", "items": {"type": "string"}},
+          "key_observations": {"type": "string"},
+          "recommendation": {"type": "string"},
+          "next_steps": {"type": "string"}
+        },
+        "required": ["candidate_name", "overall_score", "competency_scores", "strengths", "concerns", "questions_asked", "key_observations", "recommendation", "next_steps"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

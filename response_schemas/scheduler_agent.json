@@ -1,0 +1,38 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "69a220644cdf78641ed2f2a0",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "scheduled": {"type": "boolean"},
+          "event_details": {
+            "type": "object",
+            "properties": {
+              "date": {"type": "string"},
+              "time": {"type": "string"},
+              "duration": {"type": "string"},
+              "meeting_link": {"type": "string"},
+              "attendees": {"type": "array", "items": {"type": "string"}}
+            },
+            "required": ["date", "time", "duration", "meeting_link", "attendees"],
+            "additionalProperties": false
+          },
+          "emails_sent": {"type": "array", "items": {"type": "string"}},
+          "conflicts": {"type": "array", "items": {"type": "string"}},
+          "alternative_slots": {"type": "array", "items": {"type": "string"}},
+          "confirmation_message": {"type": "string"}
+        },
+        "required": ["scheduled", "event_details", "emails_sent", "conflicts", "alternative_slots", "confirmation_message"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

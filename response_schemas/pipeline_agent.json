@@ -1,0 +1,75 @@
+{
+  "agent_name": "Pipeline Tracker Agent",
+  "agent_id": "69a22044d73f4cc1b1e32a29",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "pipeline_summary": {
+            "type": "object",
+            "properties": {
+              "total_candidates": {"type": "number"},
+              "active_roles": {"type": "number"},
+              "avg_time_to_hire": {"type": "number"}
+            },
+            "required": ["total_candidates", "active_roles", "avg_time_to_hire"],
+            "additionalProperties": false
+          },
+          "stage_metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage_name": {"type": "string"},
+                "candidate_count": {"type": "number"},
+                "avg_days_in_stage": {"type": "number"},
+                "conversion_rate": {"type": "number"}
+              },
+              "required": ["stage_name", "candidate_count", "avg_days_in_stage", "conversion_rate"],
+              "additionalProperties": false
+            }
+          },
+          "bottlenecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage": {"type": "string"},
+                "issue": {"type": "string"},
+                "severity": {"type": "string"},
+                "recommendation": {"type": "string"}
+              },
+              "required": ["stage", "issue", "severity", "recommendation"],
+              "additionalProperties": false
+            }
+          },
+          "candidates_at_risk": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "stage": {"type": "string"},
+                "days_in_stage": {"type": "number"},
+                "action_needed": {"type": "string"}
+              },
+              "required": ["name", "stage", "days_in_stage", "action_needed"],
+              "additionalProperties": false
+            }
+          },
+          "insights": {"type": "array", "items": {"type": "string"}},
+          "overall_health": {"type": "string"}
+        },
+        "required": ["pipeline_summary", "stage_metrics", "bottlenecks", "candidates_at_risk", "insights", "overall_health"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

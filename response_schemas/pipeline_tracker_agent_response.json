@@ -1,0 +1,78 @@
+{
+  "agent_name": "Pipeline Tracker Agent",
+  "agent_id": "69a22044d73f4cc1b1e32a29",
+  "description": "Provides real-time pipeline summaries across all hiring stages, identifies bottlenecks, calculates time-in-stage metrics, and generates actionable insights.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pipeline_summary": {
+      "total_candidates": "number",
+      "active_roles": "number",
+      "avg_time_to_hire": "number"
+    },
+    "stage_metrics": [
+      {
+        "stage_name": "string",
+        "candidate_count": "number",
+        "avg_days_in_stage": "number",
+        "conversion_rate": "number"
+      }
+    ],
+    "bottlenecks": [
+      {
+        "stage": "string",
+        "issue": "string",
+        "severity": "string",
+        "recommendation": "string"
+      }
+    ],
+    "candidates_at_risk": [
+      {
+        "name": "string",
+        "stage": "string",
+        "days_in_stage": "number",
+        "action_needed": "string"
+      }
+    ],
+    "insights": [
+      "string"
+    ],
+    "overall_health": "string"
+  },
+  "example_response": {
+    "pipeline_summary": {
+      "total_candidates": 0,
+      "active_roles": 0,
+      "avg_time_to_hire": 0
+    },
+    "stage_metrics": [
+      {
+        "stage_name": "sample string",
+        "candidate_count": 0,
+        "avg_days_in_stage": 0,
+        "conversion_rate": 0
+      }
+    ],
+    "bottlenecks": [
+      {
+        "stage": "sample string",
+        "issue": "sample string",
+        "severity": "sample string",
+        "recommendation": "sample string"
+      }
+    ],
+    "candidates_at_risk": [
+      {
+        "name": "sample string",
+        "stage": "sample string",
+        "days_in_stage": 0,
+        "action_needed": "sample string"
+      }
+    ],
+    "insights": [
+      "sample string"
+    ],
+    "overall_health": "sample string"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "agent_name": "Candidate Matching Agent",
+  "agent_id": "69a22042af40701c5b15200f",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ranked_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "match_score": {"type": "number"},
+                "skills_alignment": {
+                  "type": "object",
+                  "properties": {
+                    "score": {"type": "number"},
+                    "matched_skills": {"type": "array", "items": {"type": "string"}},
+                    "missing_skills": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "required": ["score", "matched_skills", "missing_skills"],
+                  "additionalProperties": false
+                },
+                "experience_fit": {
+                  "type": "object",
+                  "properties": {
+                    "score": {"type": "number"},
+                    "details": {"type": "string"}
+                  },
+                  "required": ["score", "details"],
+                  "additionalProperties": false
+                },
+                "gaps": {"type": "array", "items": {"type": "string"}},
+                "strengths": {"type": "array", "items": {"type": "string"}},
+                "recommendation": {"type": "string"}
+              },
+              "required": ["name", "match_score", "skills_alignment", "experience_fit", "gaps", "strengths", "recommendation"],
+              "additionalProperties": false
+            }
+          },
+          "analysis_summary": {"type": "string"}
+        },
+        "required": ["ranked_candidates", "analysis_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

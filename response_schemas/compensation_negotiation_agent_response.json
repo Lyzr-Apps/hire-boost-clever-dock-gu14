@@ -1,0 +1,72 @@
+{
+  "agent_name": "Compensation Negotiation Agent",
+  "agent_id": "69a22044e98c7d0e5f3dfd92",
+  "description": "Generates compensation negotiation strategies within defined budget constraints, analyzes market benchmarks, and recommends optimal offer packages.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "role_title": "string",
+    "location": "string",
+    "market_data": {
+      "median": "number",
+      "p25": "number",
+      "p75": "number",
+      "p90": "number"
+    },
+    "recommended_offer": {
+      "base_salary": "number",
+      "bonus_percentage": "number",
+      "equity_value": "number",
+      "total_compensation": "number"
+    },
+    "negotiation_strategy": {
+      "opening_offer": "number",
+      "walk_away_point": "number",
+      "talking_points": [
+        "string"
+      ],
+      "concession_order": [
+        "string"
+      ]
+    },
+    "budget_analysis": {
+      "within_budget": "boolean",
+      "budget_utilization_percentage": "number",
+      "notes": "string"
+    },
+    "competitive_assessment": "string"
+  },
+  "example_response": {
+    "role_title": "sample string",
+    "location": "sample string",
+    "market_data": {
+      "median": 0,
+      "p25": 0,
+      "p75": 0,
+      "p90": 0
+    },
+    "recommended_offer": {
+      "base_salary": 0,
+      "bonus_percentage": 0,
+      "equity_value": 0,
+      "total_compensation": 0
+    },
+    "negotiation_strategy": {
+      "opening_offer": 0,
+      "walk_away_point": 0,
+      "talking_points": [
+        "sample string"
+      ],
+      "concession_order": [
+        "sample string"
+      ]
+    },
+    "budget_analysis": {
+      "within_budget": false,
+      "budget_utilization_percentage": 0,
+      "notes": "sample string"
+    },
+    "competitive_assessment": "sample string"
+  }
+}

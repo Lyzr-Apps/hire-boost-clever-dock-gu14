@@ -1,0 +1,64 @@
+{
+  "agent_name": "Interview Analysis Agent",
+  "agent_id": "69a220655774a33f3b46b5e0",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidate_name": {"type": "string"},
+          "overall_score": {"type": "number"},
+          "criteria_scores": {
+            "type": "object",
+            "properties": {
+              "technical_competency": {"type": "number"},
+              "problem_solving": {"type": "number"},
+              "communication": {"type": "number"},
+              "leadership_teamwork": {"type": "number"},
+              "cultural_alignment": {"type": "number"},
+              "role_specific": {"type": "number"}
+            },
+            "required": ["technical_competency", "problem_solving", "communication", "leadership_teamwork", "cultural_alignment", "role_specific"],
+            "additionalProperties": false
+          },
+          "positive_observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "observation": {"type": "string"},
+                "evidence": {"type": "string"}
+              },
+              "required": ["observation", "evidence"],
+              "additionalProperties": false
+            }
+          },
+          "red_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flag": {"type": "string"},
+                "evidence": {"type": "string"}
+              },
+              "required": ["flag", "evidence"],
+              "additionalProperties": false
+            }
+          },
+          "insufficient_evidence_areas": {"type": "array", "items": {"type": "string"}},
+          "recommendation": {"type": "string"},
+          "confidence_level": {"type": "string"},
+          "detailed_summary": {"type": "string"}
+        },
+        "required": ["candidate_name", "overall_score", "criteria_scores", "positive_observations", "red_flags", "insufficient_evidence_areas", "recommendation", "confidence_level", "detailed_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

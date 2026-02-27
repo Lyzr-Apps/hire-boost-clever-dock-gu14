@@ -1,0 +1,46 @@
+{
+  "agents": {
+    "sourcing": {
+      "agent_id": "69a22042bf1c1e2382dd5f23",
+      "name": "Candidate Sourcing Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "matching": {
+      "agent_id": "69a22042af40701c5b15200f",
+      "name": "Candidate Matching Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "evaluation": {
+      "agent_id": "69a22042ff9f5d1338ea17dc",
+      "name": "Candidate Evaluation Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "scheduler": {
+      "agent_id": "69a220644cdf78641ed2f2a0",
+      "name": "Interview Scheduler Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "analysis": {
+      "agent_id": "69a220655774a33f3b46b5e0",
+      "name": "Interview Analysis Agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "compensation": {
+      "agent_id": "69a22044e98c7d0e5f3dfd92",
+      "name": "Compensation Negotiation Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "pipeline": {
+      "agent_id": "69a22044d73f4cc1b1e32a29",
+      "name": "Pipeline Tracker Agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  }
+}
